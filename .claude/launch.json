@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "avatar-viewer",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "avatar/server.py"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "avatar-test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "avatar/server.py",
+        "8010"
+      ],
+      "port": 8010
+    }
+  ]
+}
