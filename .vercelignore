@@ -1,0 +1,27 @@
+# What goes up to Vercel: only what the game needs, listed, so nothing else can slip out. Never the recordings people
+# were scanned from (avatar/people_videos/, avatar/scans/*/input.*), the teammates' map (map/exports/gateway/), test
+# output, or the scanner. The site is the avatar/ folder (vercel.json routes / to it) plus map/ and api/.
+/*
+!/api
+!/vercel.json
+!/package.json
+!/avatar
+/avatar/*
+!/avatar/viewer.html
+!/avatar/menu_bg.jpg
+!/avatar/*.mjs
+!/avatar/characters.json
+!/avatar/props.json
+!/avatar/maps.json
+!/avatar/anims
+!/avatar/props
+!/avatar/scans
+/avatar/scans/*/*
+!/avatar/scans/*/obj
+!/map
+/map/*
+!/map/exports
+/map/exports/*
+!/map/exports/dummy
+!/map/exports/splats
+/map/exports/splats/**/*.ply

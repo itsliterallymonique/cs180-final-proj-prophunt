@@ -1,0 +1,10 @@
+#  
+#  Wavefront MTL
+#  
+#  
+
+newmtl g0
+map_Kd baked_mesh_d91990dc_tex0.png
+norm baked_mesh_d91990dc_norm0.png
+map_ao baked_mesh_d91990dc_ao0.png
+#  

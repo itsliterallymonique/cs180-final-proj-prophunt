@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Self-check for retarget.mjs. Run python3 server.py and open http://localhost:8000/retarget_check.html; it
+     prints PASS or what went wrong. It fits every clip in anims/ onto a stick figure whose arms rest in an
+     A-pose (the clips' character rests in a T-pose), plays both, and checks that every rig bone points the
+     same way as the Mixamo bone it copies, at every frame. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>retarget check</title>
+<pre id="out">running...</pre>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { MAP, mixamoBones, retarget } from './retarget.mjs';
+
+const out = document.getElementById('out');
+try {
+  // Shaped like rig()'s output: 1.79 tall, facing +Z, left at +X, arms hanging 40 degrees out from the sides.
+  const j = { pelvis: [0, 0.95, 0], spine: [0, 1.12, 0], chest: [0, 1.3, 0], neck: [0, 1.53, 0], head: [0, 1.6, 0], top: [0, 1.79, 0] };
+  const bones = [['hips', null, 'pelvis', 'spine'], ['spine', 'hips', 'spine', 'chest'], ['chest', 'spine', 'chest', 'neck'],
+    ['neck', 'chest', 'neck', 'head'], ['head', 'neck', 'head', 'top']];
+  for (const [s, k] of [['L', 1], ['R', -1]]) {
+    const arm = d => [0.19 * k + k * d * Math.sin(0.7), 1.45 - d * Math.cos(0.7), 0];
+    Object.assign(j, { ['sh' + s]: arm(0), ['el' + s]: arm(0.33), ['wr' + s]: arm(0.59), ['tip' + s]: arm(0.79),
+      ['hip' + s]: [0.09 * k, 0.9, 0], ['knee' + s]: [0.1 * k, 0.51, 0.01], ['ankle' + s]: [0.1 * k, 0.08, 0], ['toe' + s]: [0.1 * k, 0.01, 0.17] });
+    bones.push(['upperArm' + s, 'chest', 'sh' + s, 'el' + s], ['lowerArm' + s, 'upperArm' + s, 'el' + s, 'wr' + s],
+      ['hand' + s, 'lowerArm' + s, 'wr' + s, 'tip' + s], ['upperLeg' + s, 'hips', 'hip' + s, 'knee' + s],
+      ['lowerLeg' + s, 'upperLeg' + s, 'knee' + s, 'ankle' + s], ['foot' + s, 'lowerLeg' + s, 'ankle' + s, 'toe' + s]);
+  }
+  const rigBones = bones.map(([name, parent, head, tail]) => ({ name, parent, head: j[head], tail: j[tail] }));
+
+  const lines = [];
+  for (const [name, oneShot] of [['walk', 0], ['sprint', 0], ['zesty_walk', 0], ['idle', 0], ['jump', 1], ['backflip', 1], ['attack', 1]]) {
+    const fbx = await new FBXLoader().loadAsync(`anims/${name}.fbx`).catch(() => null);
+    if (!fbx) continue;
+    const fit = retarget(fbx, rigBones, { oneShot: !!oneShot });
+
+    const root = new THREE.Group(), made = {};
+    for (const b of rigBones) {
+      const bone = (made[b.name] = new THREE.Bone());
+      bone.name = b.name;
+      bone.position.fromArray(b.head).sub(new THREE.Vector3().fromArray(b.parent ? rigBones.find(p => p.name === b.parent).head : [0, 0, 0]));
+      (b.parent ? made[b.parent] : root).add(bone);
+    }
+    const rigMixer = new THREE.AnimationMixer(root), srcMixer = new THREE.AnimationMixer(fbx), src = mixamoBones(fbx);
+    const rigAction = rigMixer.clipAction(fit.clip).setLoop(THREE.LoopOnce); // read the last frame, not the first again
+    rigAction.clampWhenFinished = true;
+    rigAction.play();
+    const srcAction = srcMixer.clipAction(fbx.animations[0]).setLoop(THREE.LoopOnce);
+    srcAction.clampWhenFinished = true;
+    srcAction.play();
+
+    let worst = 0, where = '';
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion();
+    for (const t of fit.clip.tracks[0].times) {
+      rigMixer.setTime(t);
+      root.updateMatrixWorld(true);
+      srcMixer.setTime(t);
+      fbx.updateMatrixWorld(true);
+      for (const rb of rigBones) {
+        const [from, ...tips] = MAP[rb.name];
+        const tip = tips.map(n => src[n]).find(Boolean);
+        const rigDir = a.fromArray(rb.tail).sub(b.fromArray(rb.head)).applyQuaternion(made[rb.name].getWorldQuaternion(q));
+        const srcDir = tip.getWorldPosition(b).sub(src[from].getWorldPosition(new THREE.Vector3()));
+        const deg = THREE.MathUtils.radToDeg(rigDir.angleTo(srcDir));
+        if (deg > worst) [worst, where] = [deg, `${rb.name} at ${t.toFixed(2)} s`];
+      }
+    }
+    if (worst > 2) throw new Error(`${name}: ${where} points ${worst.toFixed(1)} degrees away from the Mixamo bone`);
+    if (!oneShot && name !== 'idle' && !(fit.speed > 0)) throw new Error(`${name}: no travel speed`);
+    lines.push(`${name}: worst ${worst.toFixed(3)} degrees, ${fit.clip.duration.toFixed(2)} s, speed ${fit.speed.toFixed(2)}`);
+  }
+  if (!lines.length) throw new Error('no clips found in anims/');
+  out.textContent = lines.join('\n') + '\nretarget_check: PASS';
+} catch (err) {
+  out.textContent = `retarget_check: FAIL ${err.message}`;
+}
+</script>
+</html>

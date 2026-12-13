@@ -1,0 +1,317 @@
+{
+  "scale": 1,
+  "props": [
+    {
+      "id": "prop_01",
+      "num_gaussians": 1014,
+      "ply": "props/prop_01.ply",
+      "collider": "colliders/prop_01_collider.glb",
+      "min_bound": [
+        -0.3,
+        0,
+        -3.3
+      ],
+      "max_bound": [
+        0.3,
+        0.6,
+        -2.7
+      ],
+      "center": [
+        0,
+        0.3,
+        -3
+      ],
+      "extents": [
+        0.6,
+        0.6,
+        0.5999999999999996
+      ]
+    },
+    {
+      "id": "prop_02",
+      "num_gaussians": 1014,
+      "ply": "props/prop_02.ply",
+      "collider": "colliders/prop_02_collider.glb",
+      "min_bound": [
+        -0.25,
+        0.62,
+        -3.3
+      ],
+      "max_bound": [
+        0.35,
+        1.22,
+        -2.7
+      ],
+      "center": [
+        0.04999999999999999,
+        0.9199999999999999,
+        -3
+      ],
+      "extents": [
+        0.6,
+        0.6,
+        0.5999999999999996
+      ]
+    },
+    {
+      "id": "prop_03",
+      "num_gaussians": 600,
+      "ply": "props/prop_03.ply",
+      "collider": "colliders/prop_03_collider.glb",
+      "min_bound": [
+        2.275,
+        0,
+        1.275
+      ],
+      "max_bound": [
+        2.725,
+        0.45,
+        1.725
+      ],
+      "center": [
+        2.5,
+        0.225,
+        1.5
+      ],
+      "extents": [
+        0.4500000000000002,
+        0.45,
+        0.4500000000000002
+      ]
+    },
+    {
+      "id": "prop_04",
+      "num_gaussians": 1134,
+      "ply": "props/prop_04.ply",
+      "collider": "colliders/prop_04_collider.glb",
+      "min_bound": [
+        -2.299161139154354,
+        0,
+        1.7
+      ],
+      "max_bound": [
+        -1.700838860845646,
+        0.9,
+        2.3
+      ],
+      "center": [
+        -2,
+        0.45,
+        2
+      ],
+      "extents": [
+        0.5983222783087081,
+        0.9,
+        0.5999999999999999
+      ]
+    },
+    {
+      "id": "prop_05",
+      "num_gaussians": 1134,
+      "ply": "props/prop_05.ply",
+      "collider": "colliders/prop_05_collider.glb",
+      "min_bound": [
+        5.700838860845646,
+        0,
+        -0.3
+      ],
+      "max_bound": [
+        6.299161139154354,
+        0.9,
+        0.3
+      ],
+      "center": [
+        6,
+        0.45,
+        0
+      ],
+      "extents": [
+        0.5983222783087072,
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "id": "prop_06",
+      "num_gaussians": 388,
+      "ply": "props/prop_06.ply",
+      "collider": "colliders/prop_06_collider.glb",
+      "min_bound": [
+        0.750007691204564,
+        0.0006443298969072142,
+        2.750929852472944
+      ],
+      "max_bound": [
+        1.24881456155509,
+        0.4993556701030928,
+        3.2490533241841195
+      ],
+      "center": [
+        0.9994111263798271,
+        0.25,
+        2.9999915883285317
+      ],
+      "extents": [
+        0.49880687035052607,
+        0.49871134020618557,
+        0.49812347171117555
+      ]
+    },
+    {
+      "id": "prop_07",
+      "num_gaussians": 236,
+      "ply": "props/prop_07.ply",
+      "collider": "colliders/prop_07_collider.glb",
+      "min_bound": [
+        -1.6923076923076923,
+        0,
+        -1.69198233812909
+      ],
+      "max_bound": [
+        -1.3089926235111649,
+        0.5769230769230769,
+        -1.30801766187091
+      ],
+      "center": [
+        -1.5006501579094285,
+        0.28846153846153844,
+        -1.5
+      ],
+      "extents": [
+        0.38331506879652744,
+        0.5769230769230769,
+        0.38396467625817987
+      ]
+    },
+    {
+      "id": "prop_08",
+      "num_gaussians": 236,
+      "ply": "props/prop_08.ply",
+      "collider": "colliders/prop_08_collider.glb",
+      "min_bound": [
+        -5.1923076923076925,
+        0.25,
+        5.80801766187091
+      ],
+      "max_bound": [
+        -4.808992623511164,
+        0.8269230769230769,
+        6.19198233812909
+      ],
+      "center": [
+        -5.000650157909428,
+        0.5384615384615384,
+        6
+      ],
+      "extents": [
+        0.3833150687965281,
+        0.5769230769230769,
+        0.38396467625818076
+      ]
+    },
+    {
+      "id": "prop_09",
+      "num_gaussians": 118,
+      "ply": "props/prop_09.ply",
+      "collider": "colliders/prop_09_collider.glb",
+      "min_bound": [
+        -6.15,
+        0.25,
+        4.89
+      ],
+      "max_bound": [
+        -5.85,
+        0.33,
+        5.11
+      ],
+      "center": [
+        -6,
+        0.29000000000000004,
+        5
+      ],
+      "extents": [
+        0.3000000000000007,
+        0.08000000000000002,
+        0.22000000000000064
+      ]
+    },
+    {
+      "id": "prop_10",
+      "num_gaussians": 207,
+      "ply": "props/prop_10.ply",
+      "collider": "colliders/prop_10_collider.glb",
+      "min_bound": [
+        5.35,
+        0,
+        1.850419430422823
+      ],
+      "max_bound": [
+        5.648324623933769,
+        0.3,
+        2.149580569577177
+      ],
+      "center": [
+        5.499162311966884,
+        0.15,
+        2
+      ],
+      "extents": [
+        0.2983246239337696,
+        0.3,
+        0.29916113915435383
+      ]
+    },
+    {
+      "id": "prop_11",
+      "num_gaussians": 55,
+      "ply": "props/prop_11.ply",
+      "collider": "colliders/prop_11_collider.glb",
+      "min_bound": [
+        -4.05,
+        0.25,
+        3.951253604390909
+      ],
+      "max_bound": [
+        -3.954951556604879,
+        0.55,
+        4.048746395609091
+      ],
+      "center": [
+        -4.00247577830244,
+        0.4,
+        4
+      ],
+      "extents": [
+        0.09504844339512086,
+        0.30000000000000004,
+        0.097492791218182
+      ]
+    },
+    {
+      "id": "prop_12",
+      "num_gaussians": 1430,
+      "ply": "props/prop_12.ply",
+      "collider": "colliders/prop_12_collider.glb",
+      "min_bound": [
+        -1.6,
+        0,
+        5.75
+      ],
+      "max_bound": [
+        -0.4,
+        0.5,
+        6.25
+      ],
+      "center": [
+        -1,
+        0.25,
+        6
+      ],
+      "extents": [
+        1.2000000000000002,
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

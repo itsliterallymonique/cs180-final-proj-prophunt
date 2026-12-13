@@ -1,0 +1,7 @@
+.vercel
+.DS_Store
+CLAUDE.md
+avatar/scans/*/input.*
+avatar/people_videos/
+avatar/test_out/
+map/exports/splats/*.ply
