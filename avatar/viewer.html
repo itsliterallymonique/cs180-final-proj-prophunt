@@ -1041,6 +1041,16 @@ function dispatch(action) {
   if (events.length) net.send({ type: 'events', events });
   events.forEach(react);
 }
+
+// Switch a class on for a moment: the damage flash, the hit crosshair.
+const flash = (el, cls, ms = 150) => {
+  if (!el) return;
+  el.classList.add(cls);
+  clearTimeout(el[cls]);
+  el[cls] = setTimeout(() => el.classList.remove(cls), ms);
+};
+const hurtEl = document.getElementById('hurt'), crosshairEl = document.getElementById('crosshair');
+
 function react(e) {
   const a = actors[e.id], mine = e.id === ME, who = e.name ?? state.players[e.id]?.name ?? 'Someone';
   if (e.type === 'seek') news('Ready or not, here they come!');
@@ -1048,12 +1058,15 @@ function react(e) {
   if (e.type === 'pop') smoke(e.at);
   if (e.type === 'decoy' && mine) news(e.left ? `Decoy placed (${e.left} left)` : 'Decoy placed (that was your last)');
   if (e.type === 'hurt') {
-    if (mine && e.by !== ME) { // a seeker hit you
+    if (mine && e.by === ME) { 
+      news('Damage!');
       flash(hurtEl, 'on');
-      news(`You're hit! ${e.hp} HP left`);
-    } else if (e.by === ME && !mine) { // your hit landed on a hider
-      flash(crosshairEl, 'hit');
+    } else if (mine) { 
+      news("You're hit!");
+      flash(hurtEl, 'on');
+    } else if (e.by === ME) {
       news('Hit!');
+      flash(crosshairEl, 'hit');
     }
   }
   if (e.type === 'caught') {
@@ -1423,7 +1436,7 @@ addEventListener('keydown', e => {
   if (capturing) { e.preventDefault(); return rebind(e.code); }
   if (e.code === 'Escape') {
     if (performance.now() - unlockedAt < 300) return; // this Esc let go of the mouse, which already opened settings
-    return show({ game: 'settings', main: 'settings', settings: 'back', controls: 'settings', character: 'settings', props: 'back', maps: 'main' }[screen]);
+    return show({ game: 'settings', main: 'settings', settings: 'back', controls: 'settings', character: 'settings', props: 'back', maps: 'main', bots: 'main'}[screen]);
   }
   if (!menu.hidden) return; // the menus have the keyboard
   keys.add(e.code);
