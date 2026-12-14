@@ -1044,7 +1044,15 @@ function react(e) {
   if (e.type === 'hit') knock((props[e.target] ?? actors[e.target])?.box, a?.box);
   if (e.type === 'pop') smoke(e.at);
   if (e.type === 'decoy' && mine) news(e.left ? `Decoy placed (${e.left} left)` : 'Decoy placed (that was your last)');
-  if (e.type === 'hurt' && mine && e.by !== ME) news(`You're hit! ${e.hp} HP left`);
+  if (e.type === 'hurt') {
+    if (mine && e.by !== ME) { // a seeker hit you
+      flash(hurtEl, 'on');
+      news(`You're hit! ${e.hp} HP left`);
+    } else if (e.by === ME && !mine) { // your hit landed on a hider
+      flash(crosshairEl, 'hit');
+      news('Hit!');
+    }
+  }
   if (e.type === 'caught') {
     if (a?.local) place(a), (a.goal = null);
     news(mine ? 'Found! Now you seek.' : `${who} was found`);
