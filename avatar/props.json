@@ -1,1 +1,10 @@
-[{"file": "splat.glb", "up": 0, "height": 0.0, "name": "Earbuds"}, {"file": "splat.glb", "up": 0, "height": 0.0, "name": "Matcha"}, {"file": "splat.glb", "up": 0, "height": 0.0, "name": "Sheep"}]
+[
+  {"file": "prop_flow_backpack.glb", "up": 0, "height": 0.7, "name": "Backpack"},
+  {"file": "prop_flow_basketballplush.glb", "up": 0, "height": 0.6, "name": "BasketballPlush"},
+  {"file": "prop_flow_box.glb", "up": 0, "height": 0.6, "name": "Box"},
+  {"file": "prop_flow_earbud.glb", "up": 0, "height": 0.5, "name": "Earbuds"},
+  {"file": "splat.glb", "up": 0, "height": 0.6, "name": "Matcha"},
+  {"file": "prop_flow_remote.glb", "up": 0, "height": 0.6, "name": "Remote"},
+  {"file": "splat.glb", "up": 0, "height": 1.0, "name": "Sheep"},
+  {"file": "prop_flow_tree.glb", "up": 0, "height": 1.0, "name": "Tree"}
+]
