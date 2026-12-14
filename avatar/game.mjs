@@ -1,18 +1,3 @@
-// game.mjs: the rules of prop hunt (as in Garry's Mod), as plain data plus one function that changes it.
-// Only the host runs apply(). For multiplayer, the clients send it their actions and it sends back the events
-// (or the whole state, which is plain JSON). Nothing here knows about three.js or the network.
-//
-// A round: one random player seeks and the rest hide. For the first HIDE seconds the seekers are blind and can't
-// move, while the hiders hide. Hiders can turn into any prop, but not into the map. Seekers melee whatever they
-// suspect:
-//   - hitting a hider costs it HIT health. A hider that runs out is caught and joins the seekers, and its
-//     catcher gets BONUS health back.
-//   - hitting a plain prop costs the seeker MISS health. A seeker that runs out is out for the round.
-//   - a hider can leave up to DECOYS copies of themselves about (state.decoys) to fool them: of the prop they are
-//     (as), or of themselves as they are (as: null). One hit pops a decoy, and, as a wrong guess, costs the seeker
-//     MISS health.
-// Seekers win when no hiders are left. Hiders win if they're still around after SEEK seconds, or if no seekers
-// are left. Then, AFTER seconds later, apply() asks for a new round.
 export const RULES = { HIDE: 30, SEEK: 600, AFTER: 10, HP: 100, HIT: 25, MISS: 5, BONUS: 20, COOLDOWN: 0.4, DECOYS: 3 };
 
 // players: [{ id, name, ... }] (anything else is kept), props: the ids of the props hiders may become.
