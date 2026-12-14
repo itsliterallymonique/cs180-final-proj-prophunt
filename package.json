@@ -1,5 +1,8 @@
 {
   "private": true,
   "description": "For Vercel: api/signal.mjs uses Vercel's Runtime Cache. The game itself needs no packages.",
-  "dependencies": { "@vercel/functions": "^4.0.0" }
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@vercel/functions": "^4.0.0"
+  }
 }
