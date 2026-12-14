@@ -61,8 +61,7 @@
   <section id="main" class="shown">
     <h1>PropHunt @ UC Berkeley</h1>
     <button data-go="play">Play Single-player</button>
-    <label>Map <select id="map-pick" title="In multiplayer, the host picks the map">
-      <option value="dummy">Test Room</option></select></label>
+    <label>Map <select id="map-pick" title="In multiplayer, the host picks the map"></select></label>
     <button data-go="maps">Maps</button>
     <button data-go="props">Props</button>
     <button data-go="settings">Settings</button>
@@ -754,8 +753,8 @@ async function listProps() {
   showProps();
 }
 const library = (async () => {
-  const dummy = await fetch('map/exports/dummy/manifest.json').then(r => r.json());
-  dummy.props.forEach((p, i) => (kinds[`dummy/${p.id}`] = { id: `dummy/${p.id}`, name: `Test prop ${i + 1}`, url: 'map/exports/dummy/' + p.ply, up: 0, height: 0 }));
+  //const dummy = await fetch('map/exports/dummy/manifest.json').then(r => r.json());
+  //dummy.props.forEach((p, i) => (kinds[`dummy/${p.id}`] = { id: `dummy/${p.id}`, name: `Test prop ${i + 1}`, url: 'map/exports/dummy/' + p.ply, up: 0, height: 0 }));
   await listProps();
 })();
 // The kinds picked, and how many props, saved in this browser. At first: all the site's, 12.
