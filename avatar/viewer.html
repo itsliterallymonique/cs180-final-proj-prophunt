@@ -60,7 +60,7 @@
 <div id="menu">
   <section id="main" class="shown">
     <h1>PropHunt @ UC Berkeley</h1>
-    <button data-go="play">Play Single-player</button>
+    <button data-go="bots">Play Single-player</button>
     <label>Map <select id="map-pick" title="In multiplayer, the host picks the map"></select></label>
     <button data-go="maps">Maps</button>
     <button data-go="props">Props</button>
@@ -83,6 +83,13 @@
     <button data-go="back" id="settings-back">Back</button>
     <button id="quit" hidden>Quit Game</button>
   </section>
+  <section id="bots">
+  <h2>Bots</h2>
+  <label>Bots to play with <select id="bot-count"></select></label>
+  <p>Online, the host's bots play.</p>
+  <button data-go="play">Start</button>
+  <button data-go="main">Back</button>
+</section>
   <!-- An online game's lobby: everyone who has given their name. The host starts the game; anyone who comes later
        watches until the next round. -->
   <section id="lobby">
@@ -908,7 +915,14 @@ const mapReady = (async () => {
 // Anyone else's is a puppet: it glides to where the network last said they were, and the physics can't push it.
 // Bots fill out the round (?bots=N, default 3); only the host has them.
 // A box held by PUPPET is moved by nothing here: someone else's player, or a decoy.
-const HUMAN = [0.25, 0.9, 0.25], JUMP = 4.5, BOTS = +(params.get('bots') ?? 3), PUPPET = {};
+const HUMAN = [0.25, 0.9, 0.25], JUMP = 4.5, PUPPET = {};
+
+const BOT_MAX = 8, botSelect = document.getElementById('bot-count');
+let botCount = Math.round(+(params.get('bots') ?? localStorage.getItem('bots') ?? 3));
+if (!(botCount >= 1 && botCount <= BOT_MAX)) botCount = 3;
+botSelect.append(...Array.from({ length: BOT_MAX }, (_, i) => new Option(String(i + 1), i + 1)));
+botSelect.value = botCount;
+botSelect.onchange = () => localStorage.setItem('bots', (botCount = +botSelect.value));
 let ME = 'you'; // until the server names you
 const actors = { [ME]: { id: ME, group: player, human: body, box: makeBody([0, 0, 0], HUMAN, 70, 0.3), local: true } };
 function actor(id) {
@@ -933,9 +947,12 @@ const myName = () => localStorage.getItem('name') || chosen?.split('/')[1] || 'P
 
 // The host starts every round, with everyone in the lobby and its bots.
 function startRound() {
-  const bots = Array.from({ length: BOTS }, (_, i) => ({ id: `bot${i + 1}`, name: `Bot ${i + 1}`, bot: true }));
+  function startRound() {
+  const people = Object.entries(everyone()).map(([id, name]) => ({ id, name }));
+  const solo = people.length === 1 && !ROOM; // bots are for single player only
+  const bots = Array.from({ length: solo ? botCount : 0 }, (_, i) => ({ id: `bot${i + 1}`, name: `Bot ${i + 1}`, bot: true }));
   for (const b of bots) Object.assign(actor(b.id), { local: true, bot: true }).box.held = null;
-  const roster = [...Object.entries(everyone()).map(([id, name]) => ({ id, name })), ...bots];
+  const roster = [...people, ...bots];
   const role = params.get('role'); // ?role=seeker|hider: you're first in the roster, and a bot is last
   const random = role === 'seeker' ? () => 0 : role === 'hider' && roster.length > 1 ? () => 0.999 : Math.random;
   // This round's props: copies of the kinds picked (those loaded) in turn, at least one of each, each somewhere random.
