@@ -15,7 +15,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avatar Game</title>
+<title>PropHunt @ UC Berkeley</title>
 <style>
   body { margin: 0; overflow: hidden; background: #87a9c9; font: 14px system-ui, sans-serif; }
   #hud { position: absolute; top: 12px; left: 12px; max-width: 70ch; padding: 10px 12px; background: rgb(0 0 0 / .55); color: #fff; border-radius: 8px; }
@@ -59,18 +59,18 @@
 <div id="crosshair"></div><div id="round"></div><div id="news" role="status"></div>
 <div id="menu">
   <section id="main" class="shown">
-    <h1>Avatar Game</h1>
-    <button data-go="play">Play</button>
+    <h1>PropHunt @ UC Berkeley</h1>
+    <button data-go="play">Play Single-player</button>
     <label>Map <select id="map-pick" title="In multiplayer, the host picks the map">
-      <option value="dummy">Test room</option></select></label>
+      <option value="dummy">Test Room</option></select></label>
     <button data-go="maps">Maps</button>
     <button data-go="props">Props</button>
     <button data-go="settings">Settings</button>
-    <button id="host-room">Host an online game</button>
+    <button id="host-room">Host an Online Game (multi-player)</button>
     <div class="row"><input id="room-code" type="text" placeholder="Room code" maxlength="8" aria-label="room code to join"><button id="join-room">Join a game</button></div>
     <p id="room-info" role="status" hidden></p>
-    <div class="row" id="room-actions" hidden><button id="copy-invite">Copy the invite link</button><button id="leave-room">Leave</button></div>
-    <details><summary>Or play through your own relay server</summary>
+    <div class="row" id="room-actions" hidden><button id="copy-invite">Copy the Invite Link</button><button id="leave-room">Leave</button></div>
+    <details><summary>Or play using your own relay server</summary>
       <p>Run python3 server.py on any computer, put it online with your own tunnel (tailscale funnel 8001, or similar), and paste the address it gives you. Everyone who connects to it plays together.</p>
       <div class="row"><input id="relay-url" type="text" placeholder="https://your-computer.your-tailnet.ts.net" aria-label="relay server address"><button id="use-relay">Connect</button></div>
     </details>
@@ -78,11 +78,11 @@
   <section id="settings">
     <h2>Settings</h2>
     <button data-go="controls">Controls</button>
-    <button data-go="character">Character settings</button>
+    <button data-go="character">Character Settings</button>
     <button data-go="props">Props</button>
-    <button id="restart-round" hidden>Restart the round</button>
+    <button id="restart-round" hidden>Restart the Round</button>
     <button data-go="back" id="settings-back">Back</button>
-    <button id="quit" hidden>Quit game</button>
+    <button id="quit" hidden>Quit Game</button>
   </section>
   <!-- An online game's lobby: everyone who has given their name. The host starts the game; anyone who comes later
        watches until the next round. -->
@@ -91,8 +91,8 @@
     <p id="lobby-info" role="status"></p>
     <form class="row" id="hello"><input id="my-name" type="text" placeholder="Your name" maxlength="20" required pattern=".*\S.*" aria-label="your name"><button id="say-hello">Join the lobby</button></form>
     <ul id="lobby-list"></ul>
-    <button id="start-game" hidden>Start the game</button>
-    <button id="lobby-copy">Copy the invite link</button>
+    <button id="start-game" hidden>Start the Game</button>
+    <button id="lobby-copy">Copy Invite Link</button>
     <button id="lobby-leave">Leave</button>
   </section>
   <section id="loading">
@@ -110,7 +110,7 @@
   <section id="character">
     <h2>Character settings</h2>
     <div class="row"><div id="characters"></div><canvas id="preview" aria-label="character preview"></canvas></div>
-    <p>Add a character: name it, then upload a recording of the person (.mov or .mp4). Scanning takes about a minute.</p>
+    <p>Add a character: name it, then upload a recording of the person (.mov or .mp4).</p>
     <div class="row"><input id="new-name" type="text" placeholder="Name" maxlength="40" aria-label="new character name"><button id="upload">Upload a recording</button></div>
     <input id="pick" type="file" accept=".mov,.mp4,.m4v,video/*" hidden>
     <div id="scan-status" role="status"></div>
