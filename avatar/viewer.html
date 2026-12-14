@@ -204,7 +204,7 @@ let scan = null, anim = null, bonesShown = false;
 
 // Mixamo clips, loaded once and fitted to each scan's skeleton. Any that are missing are skipped; with no
 // idle.fbx he stands with his arms down. One-shots play once over whatever he was doing.
-const CLIPS = ['idle', 'walk', 'sprint', 'zesty_walk', 'jump', 'backflip', 'attack'];
+const CLIPS = ['idle', 'walk', 'sprint', 'jump', 'backflip', 'attack'];
 const ONE_SHOTS = new Set(['jump', 'backflip', 'attack']);
 let sources = {};
 const sourcesReady = Promise.all(CLIPS.map(name => new FBXLoader().loadAsync(`anims/${name}.fbx`).then(fbx => [name, fbx], () => null)))
@@ -529,7 +529,7 @@ const ACTIONS = {
   forward: ['Walk forward', 'KeyW'], back: ['Walk back', 'KeyS'], left: ['Walk left', 'KeyA'], right: ['Walk right', 'KeyD'],
   sprint: ['Sprint (hold)', 'ShiftLeft'], jump: ['Jump (twice quickly, standing: backflip)', 'Space'],
   attack: ['Attack (seekers hit what the crosshair is on)', 'Mouse0'], disguise: ['Become the prop the crosshair is on (hiders)', 'Mouse2'],
-  decoy: ['Leave a decoy of yourself, or the prop you are (hiders)', 'KeyP'], use: ['Pick up / drop a prop', 'KeyE'], view: ['First / third person', 'KeyV'], zesty: [null, 'KeyZ'], // zesty walk on/off
+  decoy: ['Leave a decoy of yourself, or the prop you are (hiders)', 'KeyP'], use: ['Pick up / drop a prop', 'KeyE'], view: ['First / third person', 'KeyV'], 
   turn: ['Turn around (if it walks backwards)', 'KeyR'], bones: ['Show bones', 'KeyB'],
   hud: ['Show/hide this panel', 'KeyH'], tpose: ['T-pose on/off (moving ends it)', 'KeyT'],
 };
@@ -1347,9 +1347,9 @@ function steer(a, dt) {
 }
 
 // Your controller.
-const SPEED = { walk: 1.8, zesty_walk: 1.8, sprint: 4.5 }; // m/s, for In Place clips, which don't say
+const SPEED = { walk: 1.8, sprint: 4.5 }; // m/s, for In Place clips, which don't say
 const keys = new Set();
-let zesty = false, moving = false, flying = false; // moving: a direction key is held, as of the last frame; flying: watching
+let moving = false, flying = false; // moving: a direction key is held, as of the last frame; flying: watching
 const held = action => keys.has(bind[action]);
 // You can't move while you're out, or as a seeker while the hiders hide.
 const free = () => state?.players[ME]?.alive && !(state.players[ME].team === 'seeker' && state.phase === 'hiding');
@@ -1360,7 +1360,6 @@ function press(input) {
   if (action === 'hud') document.getElementById('hud').toggleAttribute('hidden');
   if (action === 'view') firstPerson = !firstPerson;
   if (action === 'tpose') tposing = !tposing;
-  if (action === 'zesty') zesty = !zesty;
   if (!free()) return;
   const team = state.players[ME].team;
   if (action === 'jump') {
@@ -1437,7 +1436,7 @@ renderer.setAnimationLoop(() => {
   if (free()) move.addScaledVector(fwd, held('forward') - held('back')).addScaledVector(right, held('right') - held('left'));
   moving = move.lengthSq() > 0;
   // Hiders hold the A-pose whatever they do; seekers walk, run and stand.
-  const stride = held('sprint') ? 'sprint' : zesty ? 'zesty_walk' : 'walk', hider = state.players[ME]?.team === 'hider';
+  const stride = held('sprint') ? 'sprint' : 'walk', hider = state.players[ME]?.team === 'hider';
   const climbing = me.box.onWall && !me.box.onGround; // no climbing clip yet: they stand still on the wall
   const gait = hider ? 'apose' : !moving || climbing ? (tposing ? 'tpose' : 'idle') : stride;
   if (moving) tposing = false;
