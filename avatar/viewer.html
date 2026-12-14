@@ -61,12 +61,11 @@
   <section id="main" class="shown">
     <h1>PropHunt @ UC Berkeley</h1>
     <button data-go="bots">Play Single-player</button>
-    <label>Map <select id="map-pick" title="In multiplayer, the host picks the map">
-      <option value="dummy">Test room</option></select></label>
+    <label>Map <select id="map-pick" title="In multiplayer, the host picks the map"></select></label>
     <button data-go="maps">Maps</button>
     <button data-go="props">Props</button>
     <button data-go="settings">Settings</button>
-    <button id="host-room">Host an Online Game (multi-player)</button>
+    <button id="host-room">Host an Multi-player Game</button>
     <div class="row"><input id="room-code" type="text" placeholder="Room code" maxlength="8" aria-label="room code to join"><button id="join-room">Join a game</button></div>
     <p id="room-info" role="status" hidden></p>
     <div class="row" id="room-actions" hidden><button id="copy-invite">Copy the Invite Link</button><button id="leave-room">Leave</button></div>
@@ -87,7 +86,6 @@
   <section id="bots">
   <h2>Bots</h2>
   <label>Bots to play with <select id="bot-count"></select></label>
-  <p>Online, the host's bots play.</p>
   <button data-go="play">Start</button>
   <button data-go="main">Back</button>
 </section>
@@ -181,7 +179,8 @@ const status = document.getElementById('status');
 // No antialiasing (MSAA) on a splat map: it halves the frame rate there (VLSB: 38 fps with it, 75 without), and
 // splats are soft-edged anyway (the same frame both ways: 99.8% of pixels within 1/255, the rest at the edges of the
 // people and props, which are a little sharper without it).
-const renderer = new THREE.WebGLRenderer({ antialias: !/^(splats|mine)\//.test(new URLSearchParams(location.search).get('map')) });
+const DEFAULT_MAP = 'splats/Strawberry Creek';
+const renderer = new THREE.WebGLRenderer({ antialias: !/^(splats|mine)\//.test(new URLSearchParams(location.search).get('map') ?? DEFAULT_MAP) });
 renderer.setPixelRatio(devicePixelRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -639,7 +638,7 @@ renderer.domElement.addEventListener('wheel', e => (distance = Math.max(1.5, Mat
 // The map: map/exports/<name>/, as the team exports it (make_dummy_map.mjs writes one like it). The room mesh is
 // the map: solid, and nothing to hide as. The props aren't the map's (its manifest's are left out): they're picked
 // on the Props screen and scattered over it (see kinds).
-const params = new URLSearchParams(location.search), MAP_NAME = params.get('map') ?? 'dummy', MAP = `map/exports/${MAP_NAME}/`;
+const params = new URLSearchParams(location.search), MAP_NAME = params.get('map') ?? DEFAULT_MAP, MAP = `map/exports/${MAP_NAME}/`;
 // Maps imported where no server keeps them (the live site) are kept in this browser instead, in Cache Storage at the
 // addresses they'd have on a server (map/exports/mine/<name>/...). Only this browser has them, so they're offline only.
 // Whoever joins a game hosted on one is sent it by the host (sendMap), and keeps it too.
@@ -673,7 +672,7 @@ document.getElementById('map-forget').onclick = async () => {
   if (!confirm(`Delete ${MAP_NAME.slice('mine/'.length)} from this browser? (Your own file of it stays where it is.)`)) return;
   const cache = await myMaps(), m = await (await cache.match(MAP + 'map.json')).json();
   await Promise.all([cache.delete(MAP + 'map.json'), cache.delete(MAP + m.file)]);
-  params.set('map', 'dummy');
+  params.set('map', DEFAULT_MAP);
   location.search = params;
 };
 mapSizeNow.onchange = async () => { // saved, then the map is fitted again at that size
@@ -761,8 +760,8 @@ async function listProps() {
   showProps();
 }
 const library = (async () => {
-  const dummy = await fetch('map/exports/dummy/manifest.json').then(r => r.json());
-  dummy.props.forEach((p, i) => (kinds[`dummy/${p.id}`] = { id: `dummy/${p.id}`, name: `Test prop ${i + 1}`, url: 'map/exports/dummy/' + p.ply, up: 0, height: 0 }));
+  //const dummy = await fetch('map/exports/dummy/manifest.json').then(r => r.json());
+  //dummy.props.forEach((p, i) => (kinds[`dummy/${p.id}`] = { id: `dummy/${p.id}`, name: `Test prop ${i + 1}`, url: 'map/exports/dummy/' + p.ply, up: 0, height: 0 }));
   await listProps();
 })();
 // The kinds picked, and how many props, saved in this browser. At first: all the site's, 12.
