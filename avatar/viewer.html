@@ -948,7 +948,6 @@ const myName = () => localStorage.getItem('name') || chosen?.split('/')[1] || 'P
 
 // The host starts every round, with everyone in the lobby and its bots.
 function startRound() {
-  function startRound() {
   const people = Object.entries(everyone()).map(([id, name]) => ({ id, name }));
   const solo = people.length === 1 && !ROOM; // bots are for single player only
   const bots = Array.from({ length: solo ? botCount : 0 }, (_, i) => ({ id: `bot${i + 1}`, name: `Bot ${i + 1}`, bot: true }));
