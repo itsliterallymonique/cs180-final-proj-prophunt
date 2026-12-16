@@ -194,7 +194,6 @@ figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); text-alig
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { background: #2b3743; } 
-  @page { margin: 0; }
   body { padding: 12mm; box-sizing: border-box; }
   figure, img { break-inside: avoid; }
 }
