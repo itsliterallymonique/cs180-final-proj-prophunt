@@ -272,7 +272,8 @@
         <li>They will have 10 minutes to find the various hiders throughout the map.</li>
         <li>Seekers can press the 'E' key to pick up objects to see if they are a hider. Hiders can't be picked up by seekers.</li>
         <li>To attack a “hider”, seekers can left click. In order to “find” the hider, the seeker must attack them until their HP becomes 0. It should take 4 hits to do this.</li>
-        </ul>
+        <li>If the seeker hits a regular prop, they will take 5 HP damage.</li>
+    </ul>
     <p>
     We used Upstash Redis as a database to assist with the multi-player connection. Initially, we routed it through Vercel, however this was unreliable and oftentimes slow. Therefore, we needed a more reliable way to store the messages that were sent between players in a multi-player game. Upstash Redis is an online database that offers free tiers, and can easily connect to Vercel.
     </p>
