@@ -19,8 +19,6 @@
 <style>
   body { margin: 0; overflow: hidden; background: #87a9c9; font: 14px system-ui, sans-serif; }
   #hud { position: absolute; top: 12px; left: 12px; max-width: 70ch; padding: 10px 12px; background: rgb(0 0 0 / .55); color: #fff; border-radius: 8px; }
-  /* Menus sit on a darkened, see-through layer over the background image. menu_bg.jpg doesn't exist yet: drop
-     one in this folder and it shows; until then the gradient under it is the placeholder. */
   #menu { position: fixed; inset: 0; display: grid; place-items: center; color: #fff;
     background: linear-gradient(rgb(0 0 0 / .6), rgb(0 0 0 / .6)), url(menu_bg.jpg) center / cover, linear-gradient(135deg, #6a9bc3, #2c3e50); }
   #menu[hidden], #menu > section:not(.shown) { display: none; }
@@ -29,9 +27,9 @@
   #menu p { margin: 0; max-width: 46ch; text-align: center; opacity: .85; }
   #menu button, #menu a.button { font: inherit; font-size: 16px; min-width: 240px; padding: 10px 18px; color: #fff; cursor: pointer;
   border: 1px solid rgb(255 255 255 / .35); border-radius: 8px; background: rgb(255 255 255 / .12); }
-#menu a.button { box-sizing: border-box; text-align: center; text-decoration: none; }
-#menu button:hover, #menu button:focus-visible, #menu button[aria-pressed="true"],
-#menu a.button:hover, #menu a.button:focus-visible { background: rgb(255 255 255 / .3); }
+  #menu a.button { box-sizing: border-box; text-align: center; text-decoration: none; }
+  #menu button:hover, #menu button:focus-visible, #menu button[aria-pressed="true"],
+  #menu a.button:hover, #menu a.button:focus-visible { background: rgb(255 255 255 / .3); }
   #menu td { padding: 3px 10px; }
   #menu td button { min-width: 150px; padding: 6px 10px; font-size: 14px; }
   #menu input[type=text], #menu input[type=number], #menu select { font: inherit; padding: 9px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .3); color: #fff; }
