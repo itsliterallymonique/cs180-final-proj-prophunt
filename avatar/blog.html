@@ -138,10 +138,12 @@ Here are the results of our two scenes we filmed:
 <p>Time-Conditioned UNet Training parameters:</p>
 <ul>
     <li>Epochs: 10</li>
-<li>Learning Rate for the optimizer = 1e-2</li>
+<li>Learning Rate for the optimizer = 2e-4</li>
 <li>Hidden dimension, D = 128</li>
 <li>Optimizer = Adam</li>
-<li>Loss = L2 loss (MSE)
+<li>Loss = L2 loss (MSE)</li>
+<li>In channels: 7, as the model requires the noisy image and texture map, both of which have 3 channels, and a mask indicating where the missing pixels are</li>
+
 </ul>
 
 <p>Time-Conditioned UNet Diagram (like the Project 3b Time-Conditioned UNet):</p>
