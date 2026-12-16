@@ -1,18 +1,15 @@
-/* styles.css: the PropHunt look. Dark see-through panels over a background image, white system text,
-   and soft rounded buttons that brighten on hover. Change the variables to restyle everything. */
 :root {
-  --bg-top: #87a9c9;                /* the background gradient, shown under the image */
+  --bg-top: #87a9c9;               
   --bg-bottom: #2c3e50;
   --bg-image: url(menu_bg.jpg);
-  --shade: rgb(0 0 0 / .6);         /* darkens the background so text stays readable */
-  --panel: rgb(0 0 0 / .55);        /* boxes floating over the game: HUD, top bar */
+  --shade: rgb(0 0 0 / .6);         
+  --panel: rgb(0 0 0 / .55);     
   --text: #fff;
   --muted: rgb(255 255 255 / .85);
-  --line: rgb(255 255 255 / .35);   /* borders */
-  --fill: rgb(255 255 255 / .12);   /* buttons at rest */
+  --line: rgb(255 255 255 / .35);   
+  --fill: rgb(255 255 255 / .12);   
   --fill-hover: rgb(255 255 255 / .3);
-  --field: rgb(0 0 0 / .3);         /* text boxes and dropdowns */
-  --accent: #e74c3c;                /* warnings, hits */
+  --field: rgb(0 0 0 / .3);         
   --radius: 8px;
   --gap: 12px;
   font: 14px system-ui, sans-serif;
@@ -187,4 +184,12 @@ figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); text-alig
   position: absolute !important; top: 0; left: 0;
   width: 100% !important; height: 100% !important;
   max-height: none !important; border: 0;
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #2b3743; } 
+  @page { margin: 0; }
+  body { padding: 12mm; box-sizing: border-box; }
+  figure, img { break-inside: avoid; }
 }
