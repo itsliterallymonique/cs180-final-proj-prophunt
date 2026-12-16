@@ -35,6 +35,14 @@
   #menu input[type=text], #menu input[type=number], #menu select { font: inherit; padding: 9px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .3); color: #fff; }
   .row { display: flex; gap: 16px; align-items: flex-start; }
   .row[hidden] { display: none; }
+    /* Links pinned to the main menu's top-right corner, as small translucent buttons. */
+  .topbar { position: fixed; top: 16px; right: 16px; display: flex; gap: 10px; }
+  .topbar a {
+    padding: 8px 14px; font-size: 14px; color: #fff; text-decoration: none;
+    border: 1px solid rgb(255 255 255 / .35); border-radius: 8px;
+    background: rgb(0 0 0 / .45); backdrop-filter: blur(4px);
+  }
+  .topbar a:hover, .topbar a:focus-visible { background: rgb(255 255 255 / .3); }
   #menu summary { cursor: pointer; text-align: center; opacity: .85; }
   #menu details[open] { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   #characters, #prop-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
@@ -62,6 +70,9 @@
 <div id="crosshair"></div><div id="hurt"></div><div id="round"></div><div id="news" role="status"></div>
 <div id="menu">
   <section id="main" class="shown">
+    <nav class="topbar">
+      <a href="blog.html">Blog Post</a>
+    </nav>
     <h1>PropHunt @ UC Berkeley</h1>
     <button data-go="bots">Play Single-player</button>
     <label>Map <select id="map-pick" title="In multiplayer, the host picks the map"></select></label>
@@ -73,7 +84,7 @@
     <p id="room-info" role="status" hidden></p>
     <div class="row" id="room-actions" hidden><button id="copy-invite">Copy the Invite Link</button><button id="leave-room">Leave</button></div>
     <details><summary>Or play using your own relay server</summary>
-      <p>Run python3 server.py on any computer, put it online with your own tunnel (tailscale funnel 8001, or similar), and paste the address it gives you. Everyone who connects to it plays together.</p>
+      <p>Run the command 'python3 server.py', host it online on your tunnel, and paste the address below.</p>
       <div class="row"><input id="relay-url" type="text" placeholder="https://your-computer.your-tailnet.ts.net" aria-label="relay server address"><button id="use-relay">Connect</button></div>
     </details>
   </section>
@@ -88,12 +99,10 @@
   </section>
   <section id="bots">
   <h2>Bots</h2>
-  <label>Bots to play with <select id="bot-count"></select></label>
+  <label>How many bots do you want to play with: <select id="bot-count"></select></label>
   <button data-go="play">Start</button>
   <button data-go="main">Back</button>
 </section>
-  <!-- An online game's lobby: everyone who has given their name. The host starts the game; anyone who comes later
-       watches until the next round. -->
   <section id="lobby">
     <h2 id="lobby-title">Room</h2>
     <p id="lobby-info" role="status"></p>
@@ -104,7 +113,7 @@
     <button id="lobby-leave">Leave</button>
   </section>
   <section id="loading">
-    <h2>Getting the host's map</h2>
+    <h2>Fetching the host's map</h2>
     <p id="loading-info" role="status"></p>
     <progress id="loading-bar" max="1" value="0"></progress>
   </section>
@@ -118,8 +127,8 @@
   <section id="character">
     <h2>Character settings</h2>
     <div class="row"><div id="characters"></div><canvas id="preview" aria-label="character preview"></canvas></div>
-    <p>Add a character: name it, then upload a recording of the person (.mov or .mp4).</p>
-    <div class="row"><input id="new-name" type="text" placeholder="Name" maxlength="40" aria-label="new character name"><button id="upload">Upload a recording</button></div>
+    <p>Upload a custom character: give the "character" a name, and upload a recording of the person (.mov or .mp4).</p>
+    <div class="row"><input id="new-name" type="text" placeholder="Name" maxlength="40" aria-label="new character name"><button id="upload">Upload Recording</button></div>
     <input id="pick" type="file" accept=".mov,.mp4,.m4v,video/*" hidden>
     <div id="scan-status" role="status"></div>
     <button data-go="settings">Back</button>
@@ -128,14 +137,13 @@
     <h2>Maps</h2>
     <label id="map-resize" hidden>This map's size <select id="map-size-now"></select></label>
     <button id="map-forget" hidden>Delete this map from this browser</button>
-    <p>Import a map: a Gaussian splat of a place (.ply, .spz, .splat or .ksplat). Its floor and edges are found for
-      you, and it's made as big as the size you pick, counted in test rooms (each about 20 m by 20 m). Run through
-      python3 server.py, it's kept there for everyone who plays through it; anywhere else (the website), it's kept in
-      this browser, and sent to whoever joins when you host a game on it.</p>
+    <p>Import your own custom map: a Gaussian splat (.ply, .spz, .splat or .ksplat). The map will be kept in your browser, and you can use it to play in multi-player mode!</p>
     <label>Size <select id="map-size"></select></label>
-    <div class="row"><input id="map-name" type="text" placeholder="Name" maxlength="40" aria-label="new map name"><button id="map-import">Import a map file</button></div>
+    <div class="row"><input id="map-name" type="text" placeholder="Name" maxlength="40" aria-label="new map name"><button id="map-import">Import a Custom Map</button></div>
     <input id="map-file" type="file" accept=".ply,.spz,.splat,.ksplat" hidden>
     <div id="map-status" role="status"></div>
+    <p>Want to make your own custom map?</p>
+    <a class="button" href="https://colab.research.google.com/drive/11J3WFZVZndSwdrXdiW4YKAMgUb2dD3tA">Use our Colab Notebook!</a>
     <button data-go="main">Back</button>
   </section>
   <section id="props">
@@ -147,11 +155,12 @@
       <button id="prop-turn">Turn it 90°</button>
     </div>
     <label>Props on the map (at least one of each) <input id="prop-count" type="number" min="1" max="60"></label>
-    <p>Import a prop: a Gaussian splat file (.ply, .spz, .splat or .ksplat) or a 3D model (.glb). If it's lying down, turn it until it stands, and set its height.
-      Without a server (the website), it's kept in this browser, and sent to the others when you host.</p>
-    <div class="row"><input id="prop-name" type="text" placeholder="Name" maxlength="40" aria-label="new prop name"><button id="prop-import">Import a prop file</button></div>
+    <p>Import your custom prop: a 3D prop in .glb format. It will be stored in your browser, and can be used in both single- and multi-player!</p>
+    <div class="row"><input id="prop-name" type="text" placeholder="Name" maxlength="40" aria-label="new prop name"><button id="prop-import">Import a Custom Prop</button></div>
     <input id="prop-file" type="file" accept=".ply,.spz,.splat,.ksplat,.glb" hidden>
     <div id="prop-status" role="status"></div>
+    <p>Want to make your own custom prop?</p>
+    <a class="button" href="https://colab.research.google.com/drive/1gxAjk00wo0hPXl-ySwfF2kgtt_9yV3Ex">Use our Colab Notebook!</a>
     <button data-go="back">Back</button>
   </section>
 </div>
@@ -537,10 +546,10 @@ const busy = () => ONE_SHOTS.has(anim?.current) && anim.actions[anim.current].ti
 const ACTIONS = {
   forward: ['Walk forward', 'KeyW'], back: ['Walk back', 'KeyS'], left: ['Walk left', 'KeyA'], right: ['Walk right', 'KeyD'],
   sprint: ['Sprint (hold)', 'ShiftLeft'], jump: ['Jump (twice quickly, standing: backflip)', 'Space'],
-  attack: ['Attack (seekers hit what the crosshair is on)', 'Mouse0'], disguise: ['Become the prop the crosshair is on (hiders)', 'Mouse2'],
-  decoy: ['Leave a decoy of yourself, or the prop you are (hiders)', 'KeyP'], use: ['Pick up / drop a prop', 'KeyE'], view: ['First / third person', 'KeyV'], 
+  attack: ['Seeker: attack (use crosshair)', 'Mouse0'], disguise: ['Hider: Morph into the prop crosshair is on', 'Mouse2'],
+  decoy: ['Hider: Leave a decoy of the prop you morphed into', 'KeyP'], use: ['Pick up / drop a prop', 'KeyE'], view: ['First / third person', 'KeyV'], 
   turn: ['Turn around (if it walks backwards)', 'KeyR'], bones: ['Show bones', 'KeyB'],
-  hud: ['Show/hide this panel', 'KeyH'], tpose: ['T-pose on/off (moving ends it)', 'KeyT'],
+  hud: ['Show/hide this panel', 'KeyH'], tpose: ['T-pose on/off', 'KeyT'],
 };
 const DEFAULTS = Object.fromEntries(Object.entries(ACTIONS).map(([action, [, input]]) => [action, input]));
 const LISTED = Object.entries(ACTIONS).filter(([, [label]]) => label);

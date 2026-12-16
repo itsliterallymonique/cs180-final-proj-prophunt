@@ -1,0 +1,182 @@
+/* styles.css: the PropHunt look. Dark see-through panels over a background image, white system text,
+   and soft rounded buttons that brighten on hover. Change the variables to restyle everything. */
+:root {
+  --bg-top: #6a9bc3;                /* the background gradient, shown under the image */
+  --bg-bottom: #2c3e50;
+  --bg-image: url(menu_bg.jpg);
+  --shade: rgb(0 0 0 / .6);         /* darkens the background so text stays readable */
+  --panel: rgb(0 0 0 / .55);        /* boxes floating over the game: HUD, top bar */
+  --text: #fff;
+  --muted: rgb(255 255 255 / .85);
+  --line: rgb(255 255 255 / .35);   /* borders */
+  --fill: rgb(255 255 255 / .12);   /* buttons at rest */
+  --fill-hover: rgb(255 255 255 / .3);
+  --field: rgb(0 0 0 / .3);         /* text boxes and dropdowns */
+  --accent: #e74c3c;                /* warnings, hits */
+  --radius: 8px;
+  --gap: 12px;
+  font: 14px system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--text); background: var(--bg-bottom); }
+
+/* A full-screen menu: the shaded background image, with its content centred. */
+.screen {
+  position: fixed; inset: 0; display: grid; place-items: center; overflow-y: auto;
+  background: linear-gradient(var(--shade), var(--shade)), var(--bg-image) center / cover,
+    linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+}
+.screen[hidden] { display: none; }
+
+/* A column of menu content: title, buttons, fields. */
+.stack { display: flex; flex-direction: column; align-items: center; gap: var(--gap); padding: 16px; max-height: 100vh; }
+.row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.row[hidden] { display: none; }
+
+h1, h2 { margin: 0 0 8px; font-weight: 600; text-align: center; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+p { margin: 0; max-width: none; text-align: center; color: var(--muted); line-height: 1.45; }
+
+/* Buttons: wide and translucent; brighter on hover, keyboard focus, or when switched on. */
+button, .button {
+  font: inherit; font-size: 16px; min-width: 240px; padding: 10px 18px; color: var(--text); cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--fill);
+  transition: background .15s, transform .05s;
+}
+button:hover, button:focus-visible, button[aria-pressed="true"], .button:hover { background: var(--fill-hover); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+button.small { min-width: 150px; padding: 6px 10px; font-size: 14px; }
+button.danger { border-color: rgb(231 76 60 / .7); background: rgb(231 76 60 / .2); }
+button.danger:hover { background: rgb(231 76 60 / .4); }
+
+/* Text boxes, number boxes and dropdowns. */
+input[type=text], input[type=number], select {
+  font: inherit; padding: 9px; color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--field);
+}
+input::placeholder { color: rgb(255 255 255 / .5); }
+select option { color: #000; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--text); }
+label { display: inline-flex; gap: 8px; align-items: center; }
+
+/* A fold-out section ("Or play using your own relay server"). */
+summary { cursor: pointer; text-align: center; color: var(--muted); }
+details[open] { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* A scrolling list of choices (characters, props). */
+.list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.list > div { display: flex; gap: 8px; align-items: center; }
+
+/* A plain list of names (the lobby). */
+.names { list-style: none; margin: 0; padding: 0; text-align: center; font-size: 18px; line-height: 1.6; }
+
+/* A floating panel over the game (the help panel, the round's state). */
+.panel { padding: 10px 12px; background: var(--panel); border-radius: var(--radius); }
+.top { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); font-size: 16px; white-space: nowrap; }
+.top:empty { display: none; }
+
+/* Big centred announcements: "Hit!", "The seekers win!" */
+.news {
+  position: fixed; top: 28%; width: 100%; text-align: center; font-size: 28px; font-weight: 600;
+  text-shadow: 0 2px 6px #000; pointer-events: none;
+}
+
+/* A progress bar, and a small framed stage for a 3D preview. */
+progress { width: 320px; accent-color: var(--text); }
+.stage { width: 260px; height: 360px; border-radius: var(--radius); background: rgb(255 255 255 / .06); }
+
+.button {
+  display: inline-block; font: inherit; font-size: 16px; min-width: 240px; padding: 10px 18px;
+  color: #fff; text-align: center; text-decoration: none; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .35); border-radius: 8px; background: rgb(255 255 255 / .12);
+}
+.button:hover, .button:focus-visible { background: rgb(255 255 255 / .3); }
+
+/* The table: rows spaced apart, so each reads as its own panel. */
+table { border-collapse: separate; border-spacing: 0 10px; width: min(1100px, 100%); }
+th, td { padding: 14px 18px; text-align: center; vertical-align: middle; line-height: 1.4; }
+thead th { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+tbody th { text-align: left; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+tbody td { color: var(--muted); }
+sup { font-size: .6em; font-weight: 400; margin-left: 2px; }
+
+/* Each row gets a translucent panel with rounded ends. */
+tbody tr > * { background: var(--panel); }
+tbody tr > :first-child { border-radius: var(--radius) 0 0 var(--radius); }
+tbody tr > :last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+/* Our row stands out: brighter, with a white outline. */
+tbody tr.ours > * { background: rgb(255 255 255 / .16); color: #fff; border-top: 2px solid #fff; border-bottom: 2px solid #fff; }
+tbody tr.ours > :first-child { border-left: 2px solid #fff; }
+tbody tr.ours > :last-child { border-right: 2px solid #fff; }
+
+/* Narrow screens: each project becomes a card, with every cell labelled. */
+@media (max-width: none) {
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: 100%; }
+  tbody tr { margin-bottom: 14px; border-radius: var(--radius); overflow: hidden; }
+  tbody tr > * { border-radius: 0 !important; text-align: left; }
+  tbody tr.ours { outline: 2px solid #fff; }
+  tbody tr.ours > * { border: 0 !important; }
+  tbody td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+}
+
+
+/* A pair: two equal columns in one translucent panel. */
+.pair {
+  width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.side { position: relative; }
+.side video, .side img {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border-radius: 6px; background: #000;
+}
+
+.side video, .side img, .side iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border: 0; border-radius: 6px; background: #000;
+}
+.label {
+  position: absolute; top: 8px; left: 8px; z-index: 1; padding: 4px 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  border-radius: 999px; background: rgb(0 0 0 / .6); border: 1px solid var(--line); pointer-events: none;
+}
+.caption { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--muted); font-size: 15px; }
+
+
+.gallery { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+figure img { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); text-align: center; }
+
+/* "Back to game", pinned to the top-left corner. */
+.back {
+  position: fixed; top: 16px; left: 16px; z-index: 10;
+  padding: 8px 14px; font-size: 14px; color: #fff; text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgb(0 0 0 / .45); backdrop-filter: blur(4px);
+}
+.back:hover, .back:focus-visible { background: rgb(255 255 255 / .3); }
+
+/* Each card shrinks to fit its own picture. */
+.gallery-prop { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; }
+.gallery-prop figure { width: fit-content; flex: none; }
+.gallery-prop figure img {
+  display: block;
+  width: auto; height: auto;     /* the picture's own size */
+  max-width: 320px;              /* but no bigger than this */
+  max-height: 320px;
+  aspect-ratio: auto; object-fit: contain;
+  padding: 12px;
+}
+
+/* A YouTube video at 16:9, as wide as the page allows. */
+.video { margin: 0 auto; width: 100%; max-width: 900px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+.video figcaption { padding: 10px 0; text-align: center; color: rgb(255 255 255 / .85); }

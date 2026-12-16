@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PropHunt @ UC Berkeley</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="stack">
+        <a class="back" href="viewer.html">← Back to game</a>
+      <h1>PropHunt @ UC Berkeley Blog Post</h1>
+      <p>If the videos don't load, you can watch them in <a href="https://drive.google.com/drive/folders/1vCBo8f5DGoEe0JUUptWuy5ADdrfy3Nb9?usp=drive_link">this</a> google drive folder </p>
+      <h2>Introduction</h2>
+      <p>PropHunt is a popular game where seekers must find the hiders who are disguised as props around the map. We set out to create a customizable PropHunt-inspired game where users can render and upload their own 3D worlds, props and characters! We wanted to create open-source pipelines for users to render their own 3D worlds, props and characters just from a video. The players will be able to navigate around their reconstructed world as any real character of their choice. They can climb, run, and even do backflips! </p>
+      <h2>Existing Tools and Products</h2>
+      <p>Our approach uses existing 3D technologies: Gaussian splatting for 3D world reconstruction, Photogrammetry for prop and character rendering. Our app utilizes existing algorithms and technologies to assist with our 3D reconstruction, such as Gaussian Splatting 3D world reconstruction, Photogrammetry, and Flow Matching. However, there is no open-source game on the market that combines all three of these aspects that allows customization of 3D worlds, props and characters. Moreover, PropHunt's maps and characters are not customizable.</p>
+      <h2>Our Value Add</h2>
+      <p>There are existing tools that are similar to our idea, such as Splatimation and GameView. However, we differentiate ourselves through 4 different criteria:</p>
+      <table>
+      <thead>
+        <tr>
+          <th scope="col"><span hidden>Project</span></th>
+          <th scope="col">3D reconstruction</th>
+          <th scope="col">Game mechanics</th>
+          <th scope="col">Availability</th>
+          <th scope="col">Target user</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Splatimation</th>
+          <td data-label="3D reconstruction">Reconstructs a 3D scene from a video</td>
+          <td data-label="Game mechanics">No game mechanics</td>
+          <td data-label="Availability">Free and paid plans, not open source</td>
+          <td data-label="Target user">Caters towards people who want to create walkable tours</td>
+        </tr>
+        <tr>
+          <th scope="row">GameView</th>
+          <td data-label="3D reconstruction">Creates 3D games from videos of a scene that can be published</td>
+          <td data-label="Game mechanics">Need to create and add game logic through the platform</td>
+          <td data-label="Availability">Paid tiers, and not open source</td>
+          <td data-label="Target user">Targeted towards game developers to create new games</td>
+        </tr>
+        <tr class="ours">
+          <th scope="row">PropHunt @<br>UC Berkeley</th>
+          <td data-label="3D reconstruction">Reconstructs 3D scene from a video + converts video of person into 3D character</td>
+          <td data-label="Game mechanics">Pre-defined PropHunt inspired game logic</td>
+          <td data-label="Availability">Open source</td>
+          <td data-label="Target user">PropHunt players who want to customize their characters and maps</td>
+        </tr>
+      </tbody>
+      </table>
+      <p>By adding the ability to generate and upload 3D reconstructed scenes, props and characters to a PropHunt game, we differentiate ourselves to cater to PropHunt players rather than game developers. Our solution is unique, as it expands upon the existing 3D reconstruction technologies to extend it for game player usage in video games.</p>
+      <h2>Our Solution</h2>
+      <a class="button" href="viewer.html">Try it out!</a>
+      <p>Click the button above or click the link <a href="https://cs180finalproj-prophunt.vercel.app/">here</a>. 
+        <p>We have two modes: single-player and multiplayer.</p>
+    <ul>
+        <li>Click “Play Single-player”, select how many bots you want to play with and then click start to begin!</li>
+        <li>Click “Host a Multi-player Game” to host a session to play with your friends. Copy and send them the invite link, then click “Start the Game” to play!</li>
+    </ul>
+    <p>Feel free to also render your own maps, props and characters. We have already added the maps, props and characters we generated for this project into the game for you to use!</p>
+    <h3>Our Data</h3>
+    <p>Our main data consists of videos that can be collected by the user. For our pipeline and experimentation, we collected the video data ourselves. We had 3 categories of video data:</p>
+    <ul>
+        <li>Video of the room for 3D world reconstruction using gaussian splatting</li>
+        <li>Video of the props to be rendered into the game</li>
+        <li>Video of the person you want to render into the game</li>
+    </ul>
+    <p>Video data for our 3D world reconstruction and props were taken using an iPhone 17, 4K at 60 frames per second and 1x zoom. The video data for the character was taken using either an iPhone 17, or iPhone 11. </p>
+
+    <p>We also used data from <i>Google Scanned Objects</i> to train our time-conditioned UNet model to fill-in missing textures in our props. Since the user will be scanning objects that are sitting on surfaces, the bottom of the object will not be captured, and therefore won't be rendered. Google Scanned Objects contains a wide range of textures, as it is collected from common household items. Therefore, we extracted 128x128 patches of texture from the objects in the dataset and created “holes” in the textures to train our model!
+    </p>
+    <p>However, since our data was mainly self-collected, we had to iterate and learn from each video we collected to improve the quality of our 3D renderings.
+    </p>
+    <p>For our <b>3D world reconstruction</b>, we faced a lot of issues with our data collection and went through many iterations to fine-tune it. Initially, we believed that a longer video would be more effective, as it would collect more images and points to match. Therefore, our initial videos were over 30 minutes long. This led to really long training times with minimal upsides. Moreover, we didn't realize that having too many data points that were unnecessary could cause accumulation of errors in the SfM calculations.
+    Therefore, we decided to make our videos between 1-3 minutes long, and use fewer frames during our training. This was very successful, and our splats looked very realistic. We used around 300 frames for our videos.
+    Another thing we discovered was that Gaussian splatting performs poorly with blank walls that don't contain a lot of texture, as the COLMAP algorithm cannot accurately identify and match features of images that are mainly blank walls. To get around this, we tried to use a depth camera. Although the results were slightly improved, it was not a large enough improvement. In addition, we decided that it's much more accessible to have our pipeline tailored to phone cameras, which everyone has. 
+    Instead, we decided to make mini-maps out of smaller areas of the campus architecture, sizing down our characters and props to fit the scene. Filming smaller sections of architecture allowed us to minimize training time and capture maximum details in a short period of time. We could also control the environment more, since smaller areas have a lower chance of people walking into the scene, which would affect feature matching. Most of the campus' interiors were too populated, or contained blank walls that negatively impacted feature matching. Therefore, we decided to use shaded, outdoor areas of campus for the maps. 
+    </br>
+    Our final video data for our 3D world reconstruction consisted of two 2-3 minute videos:
+    </p>
+    <ul>
+        <li>Our first location was one of the entranceways of VLSB, as the bottom of the columns had a lot of features, and there was not as much foot traffic around the area. We only filmed around half a meter from the ground at the top of the stairs. We captured the floor, columns and door.</li>
+        <li>Our second location was an area of foliage next to strawberry creek. There was a shaded area with a fallen tree which looked like a good area for our filming. The shade would prevent any glare or lighting change effects, which would affect our feature matching. There were a lot of textures and features due to the tree and foliage that could be used in feature matching. This area also had minimal foot traffic, which also would help improve the feature matching.</li>
+    </ul>
+    <p>Although our character rendering video data required less iterations, we had a few key learnings during the initial takes. Firstly, the person must hold a still pose, and the camera must pan around them in a circle. Secondly, the person must do an “A” pose, with legs shoulder width apart, arms 30 degrees from the body facing downwards.</p>
+   
+    <p>Our prop reconstruction videos required a similar technique to character and world rendering. We had to make sure we captured a higher birds-eye angle, and a level angle around the prop. In addition, we found that lighting is really important to getting a more accurate rendering. The rendering was more accurate with brighter or natural lighting.
+    </br>
+        You can find links to the data used <a href="">here</a>. 
+    </p>
+    <h3>Our Pipelines</h3>
+    <p>For our 3D world reconstruction, and prop rendering, we created .ipynb notebooks that can be run on Google Colab. This is because these pipelines require a GPU, making it difficult to run the pipeline on a public website. However, our game website gives the ability for users to directly upload the output of these pipelines!</p>
+    <h4>3D World Reconstruction</h4>
+    <p>After video collection, our pipeline will extract the frames from the video and run COLMAP to solve Structure-from-Motion and create a .json file of the transformations. COLMAP ran an exhaustive matching process, as our video did not go over areas sequentially. Although this took longer, it gave us the best results. As mentioned before, for 1-3 minute videos, we used 300 frames, and 4-5 minute videos we used 400 frames.
+    </br>
+Afterwards, we trained a Gaussian Splatting model with a maximum iteration of 40000, using images that were downsized by 2x to fit the system RAM size of our Google Colab run. To run the gaussian splat, we used the NERFStudio framework.
+</br>
+Our initial idea was to use GARField to segment the Gaussian Splat to identify props that the users can interact with. This would've allowed for the user to scan a room with the props they want to use in the game. However, we ran into issues using GARField, as it would often group the props with artifacts, resulting in props that were unrecognizable. Therefore, we adjusted to reconstruct and render individual props separately from the map. This also benefitted our game, since rendering individual props gives the user more freedom and creativity to design their map!
+</br>
+Here are the results of our two scenes we filmed:
+</p>
+
+    <section class="pair">
+        <div class="side">
+        <span class="label">Original Location</span>
+        <img src="media/strawberry_creek.png">
+      </div>
+      <div class="side">
+        <span class="label">3D Reconstruction</span>
+        <video src="media/strawberry_creek_map_walkthrough.mp4"controls muted loop playsinline preload="metadata"></video>
+      </div>
+      
+      <p class="caption">Strawberry Creek!</p>
+    </section>
+
+    <section class="pair">
+        <div class="side">
+        <span class="label">Original Location</span>
+        <img src="media/VLSB.png" >
+      </div>
+      <div class="side">
+        <span class="label">3D Reconstruction</span>
+        <video src="media/VLSB_map_walkthrough.mp4" controls muted loop playsinline preload="metadata"></video>
+      </div>
+      <p class="caption">An Entrance to VLSB!</p>
+    </section>
+  
+  <h4>Rendering Props</h4>
+
+  <p>To render props we used photogrammetry. First, we extracted the frames from the video. The user can customize the number of frames extracted, but we found that 60-80 frames is optimal. We used the AliceVision framework to help extract and match features, solving Structure-from-Motion, then creating depth maps. Then, we removed the attached floor, using RANSAC to identify the table or plane and created a circular crop.
+
+The end result was a .glb file of the object. The object was on a surface like a table, so there will always be at least one side that has no texture or mesh. Sometimes, if the video didn't capture a side well enough, a side will be missing too. For example, with this remote control, one side of the remote is missing, as the video didn't sufficiently capture that side. However, we also tested our pipeline out with noisier backgrounds, such as this tree stump, which was successful!
+
+Then, we used a diffusion model to fill in the backsides of the objects that were not captured. The model also filled any sides not properly rendered by our photogrammetry pipeline, like the side of the remote control. We trained our own diffusion model using a UNet architecture similar to the one in Project 3. The data was taken from Google Scanned Objects, where we created empty patches in these textures for our model to train on. Below is a diagram of the architecture and training details:
+</p>
+
+<p>Our model had low training loss, and sufficiently patched the missing textures after 10 epochs!</p>
+
+<div class="gallery">
+      <figure>
+        <img src="media/epoch1.png" >
+        <figcaption>Epoch 1</figcaption>
+      </figure>
+      <figure>
+        <img src="media/epoch5.png">
+        <figcaption>Epoch 5</figcaption>
+      </figure>
+      <figure>
+        <img src="media/epoch10.png" >
+        <figcaption>Epoch 10</figcaption>
+      </figure>
+      <figure>
+        <img src="media/loss_curve.png">
+        <figcaption>Loss Curve</figcaption>
+      </figure>
+    </div>
+
+    <p>Here is a gallery of the 3D rendered props:</p>
+    <div class="gallery-prop">
+      <figure>
+        <img src="media/backpack.png" >
+        <figcaption>Backpack</figcaption>
+      </figure>
+      <figure>
+        <img src="media/tree2.png" >
+        <figcaption>Tree</figcaption>
+      </figure>
+      <figure>
+        <img src="media/plush.png">
+        <figcaption>Basketball Plush</figcaption>
+      </figure>
+      <figure>
+        <img src="media/sheep.png">
+        <figcaption>Sheep</figcaption>
+      </figure>
+      <figure>
+        <img src="media/earbuds.png">
+        <figcaption>Earbuds</figcaption>
+      </figure>
+      <figure>
+        <img src="media/box.png">
+        <figcaption>Box</figcaption>
+      </figure>
+      <figure>
+        <img src="media/remote.png">
+        <figcaption>Remote</figcaption>
+      </figure>
+    </div>
+
+    <p>As you can see, we also successfully patched missing sides and interpolated the textures. Here are a few examples:</p>
+    <div class="gallery-prop">
+      <figure>
+        <img src="media/empty_tree.png" >
+        <img src="media/texture_tree.png" >
+        <figcaption>Tree before and after fill and interpolation</figcaption>
+      </figure>
+      <figure>
+        <img src="media/empty_remote.png" >
+        <img src="media/texture_remote.png" >
+        <figcaption>Remote before and after fill and interpolation</figcaption>
+      </figure>
+      <figure>
+        <img src="media/empty_matcha.png" >
+        <img src="media/texture_matcha.png" >
+        <figcaption> Matcha before and after fill and interpolation</figcaption>
+      </figure>
+      </figure>
+    </div>
+
+    <h4>3D Character Rendering</h4>
+    <p>To render the 3D characters, we used Apple's Vision framework. After segmenting the person from the video, our program uses edge detection and feature matching to compute the camera's transforms throughout the video. Given the camera transforms, rays can be projected from different camera frames to estimate depth. Doing this repeatedly, we can construct a 3D Model of the subject! Then, we map the person's texture back onto the 3D Model. Any occluded sections are patched by taking the average of the surrounding pixels.
+    </br>
+Any artifacts that show up on the bottom of the feet, such as the floor, are cut off by checking the ratio of size between leg and ground. If there's a large gap in width underneath the person's leg that is larger than a foot, cut that part out.
+    </br>
+
+Bones and joints are attached to the model by using average human ratios assuming the video was recorded in an A-stance. For example, we know we can place the hip joint at around the midpoint between the top of the subject and the bottom since that's where peoples' hips usually are. 
+    </br>
+
+The 3D Models are then rigged using open source Mixamo rigs, giving our characters life-like movements and actions, such as attacking, running, walking and backflipping. 
+    </br>
+
+    <figure>
+        <img src="media/profbackflip.gif">
+        <figcaption>Rigged to Motion!</figcaption>
+    </figure>
+
+<i>Note: Thank you Professor Efros for allowing us to render you in our game!</i>
+</p>
+
+<h3>Gameplay Mechanics</h3>
+
+<figure class="video">
+  <figcaption>Our Demo!</figcaption>
+  <iframe src="https://www.youtube.com/embed/PblZ6v8PLx8?rel=0"
+          title="PropHunt @ UC Berkeley Demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
+<p>After rendering the 3D map, props and characters using our Colab notebooks, the user can upload the files to our online app through the interface. They can also use the default maps, props and characters we've generated. 
+</br>
+All players have the ability to climb onto walls, and navigate around the map within the bounds. To move around the map, they will use 'W', 'A', 'S', 'D' and press 'Shift' to sprint.
+</br>
+There are 2 different roles in the game:
+</br>Hider(s): </p>
+<ul>
+    <li>Hiders will have 30 seconds to hide: they can morph into props and move around. To morph into a prop they will have to right-click.</li>
+    <li>They also have the ability to create copies of the prop to fool the seeker by pressing the 'P' key.</li>
+    <li>They will have to evade the seeker for 10 minutes</li>
+    <li>If they are caught, they turn into a seeker</li>
+    <li>Animations are unlocked only for seekers. The hiders are in a default "T" pose to differentiate themselves from the seekers.</li>
+</ul>
+<p>One Seeker: </p>
+<ul>
+<li>They will have 10 minutes to find the various hiders throughout the map.</li>
+<li>Seekers can press the 'E' key to pick up objects to see if they are a hider. Hiders can't be picked up by seekers.</li>
+<li>To attack a “hider”, seekers can left click. In order to “find” the hider, the seeker must attack them until their HP becomes 0. It should take 4 hits to do this.</li>
+</ul>
+<p>
+We used Upstash Redis to help with the multiplayer connection. Initially, we routed it through Vercel's own mailbox, however this was unreliable and oftentimes slow. 
+</p>
+
+<h2>Unique Insights & Reflection</h2>
+<p>We think that our project was successful, as we were able to generate good quality Gaussian Splats that our characters could interact with and navigate around. We also were able to render props and characters from videos with sufficient quality and realism. Moreover, our diffusion flow model was able to successfully interpolate the missing textures and sides.
+</br>In doing this project, we realized how vital it is to have a solid data collection methodology before proceeding, especially for the Gaussian Splatting. Many of our initial issues we ran into were due to us collecting poor data that were incompatible with our methods. As mentioned in “Our Data”, after changing our methods to collect more efficient, better data, we found our results greatly improved and we were able to produce great results for the areas we filmed! It really helped emphasize the importance of data! However, this brings a limitation to our product, as phone camera quality and lighting matters a lot for the rendering of the maps, props and characters. Therefore, users may struggle to render in good quality splats, as the splat quality was heavily dependent on the area we filmed and the lighting.
+</p>
+
+<h3>Sources and Data Links
+
+</h3>
+
+<p>Our Self-collected Videos <a href="https://drive.google.com/drive/folders/1XG2tLzn6uwrhm70_6K-8vaUoUYFypizP?usp=drive_link">https://drive.google.com/drive/folders/1XG2tLzn6uwrhm70_6K-8vaUoUYFypizP?usp=drive_link</a>
+</br>Google Scanned Objects - <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/">https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/</a>
+</br>Mixamo (for the rigs) - <a href="http://mixamo.com/#/">http://mixamo.com/#/</a>
+
+</br>COLMAP - <a href="https://colmap.github.io/index.html">https://colmap.github.io/index.html</a>
+</br>NerfStudio - <a href="https://docs.nerf.studio/nerfology/methods/splat.html">https://docs.nerf.studio/nerfology/methods/splat.html</a>
+</br>AliceVision Framework - <a href="https://github.com/alicevision/AliceVision">https://github.com/alicevision/AliceVision</a>
+</p>
+
+    </section>
+  </div>
+</body>
+</html>
