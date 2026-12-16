@@ -268,6 +268,16 @@ We used Upstash Redis to help with the multiplayer connection. Initially, we rou
 </br>In doing this project, we realized how vital it is to have a solid data collection methodology before proceeding, especially for the Gaussian Splatting. Many of our initial issues we ran into were due to us collecting poor data that were incompatible with our methods. As mentioned in “Our Data”, after changing our methods to collect more efficient, better data, we found our results greatly improved and we were able to produce great results for the areas we filmed! It really helped emphasize the importance of data! However, this brings a limitation to our product, as phone camera quality and lighting matters a lot for the rendering of the maps, props and characters. Therefore, users may struggle to render in good quality splats, as the splat quality was heavily dependent on the area we filmed and the lighting.
 </p>
 
+<h2>Metrics of Success & Potential Next Steps</h2>
+
+<p>Our project was successful, because:</p>
+<ul>
+<li>We were able to generate good quality Gaussian Splats that our characters could interact with and navigate around. The splats looked realistic, and similar to the real-life scene.</li>
+<li>Our props were rendered with sufficient quality and realism, and we were able to successfully segment them from the table and background. Our diffusion model was able to successfully interpolate the missing textures. When I took videos of some of the props, sometimes the background was noisy, but that did not affect the ability to create the prop reconstruction.</li>
+<li>The characters were successfully segmented from videos with sufficient quality and realism. We also were able to rig them to motion.</li>
+</ul>
+<p>One potential next step would be to find a way to have our actual game site render the 3D reconstruction of any prop, character (and potentially map). In the time-frame of this project we were not able to figure out how we can connect uploads from our website to a pipeline that can run the reconstruction automatically. This would help improve gameplay further, as the players don't have to navigate our Google Collab notebooks.</p>
+
 <h3>Sources and Data Links
 
 </h3>
