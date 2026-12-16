@@ -18,8 +18,15 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: var(--text); background: var(--bg-bottom); }
 
+/* A full-screen menu: the shaded background image, with its content centred. */
+.screen {
+  position: fixed; inset: 0; display: grid; place-items: center; overflow-y: auto;
+  background: linear-gradient(var(--shade), var(--shade)), var(--bg-image) center / cover,
+    linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+}
+.screen[hidden] { display: none; }
 
-
+/* A column of menu content: title, buttons, fields. */
 .stack { display: flex; flex-direction: column; align-items: center; gap: var(--gap); padding: 16px; max-height: 100vh; }
 .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .row[hidden] { display: none; }
@@ -43,6 +50,7 @@ button.small { min-width: 150px; padding: 6px 10px; font-size: 14px; }
 button.danger { border-color: rgb(231 76 60 / .7); background: rgb(231 76 60 / .2); }
 button.danger:hover { background: rgb(231 76 60 / .4); }
 
+/* Text boxes, number boxes and dropdowns. */
 input[type=text], input[type=number], select {
   font: inherit; padding: 9px; color: var(--text);
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--field);
@@ -52,6 +60,27 @@ select option { color: #000; }
 input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--text); }
 label { display: inline-flex; gap: 8px; align-items: center; }
 
+/* A fold-out section ("Or play using your own relay server"). */
+summary { cursor: pointer; text-align: center; color: var(--muted); }
+details[open] { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* A scrolling list of choices (characters, props). */
+.list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.list > div { display: flex; gap: 8px; align-items: center; }
+
+/* A plain list of names (the lobby). */
+.names { list-style: none; margin: 0; padding: 0; text-align: center; font-size: 18px; line-height: 1.6; }
+
+/* A floating panel over the game (the help panel, the round's state). */
+.panel { padding: 10px 12px; background: var(--panel); border-radius: var(--radius); }
+.top { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); font-size: 16px; white-space: nowrap; }
+.top:empty { display: none; }
+
+/* Big centred announcements: "Hit!", "The seekers win!" */
+.news {
+  position: fixed; top: 28%; width: 100%; text-align: center; font-size: 28px; font-weight: 600;
+  text-shadow: 0 2px 6px #000; pointer-events: none;
+}
 
 ul, ol {
   width: min(90ch, 90%);
@@ -82,10 +111,12 @@ tbody tr > * { background: var(--panel); }
 tbody tr > :first-child { border-radius: var(--radius) 0 0 var(--radius); }
 tbody tr > :last-child { border-radius: 0 var(--radius) var(--radius) 0; }
 
+/* Our row stands out: brighter, with a white outline. */
 tbody tr.ours > * { background: rgb(255 255 255 / .16); color: #fff; border-top: 2px solid #fff; border-bottom: 2px solid #fff; }
 tbody tr.ours > :first-child { border-left: 2px solid #fff; }
 tbody tr.ours > :last-child { border-right: 2px solid #fff; }
 
+/* Narrow screens: each project becomes a card, with every cell labelled. */
 @media (max-width: none) {
   thead { display: none; }
   table, tbody, tr, th, td { display: block; width: 100%; }
@@ -97,6 +128,7 @@ tbody tr.ours > :last-child { border-right: 2px solid #fff; }
 }
 
 
+/* A pair: two equal columns in one translucent panel. */
 .pair {
   width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
@@ -130,6 +162,7 @@ figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radi
 figure img { display: block; width: 100%; height: auto; background: #000; }
 figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); text-align: center; }
 
+/* "Back to game", pinned to the top-left corner. */
 .back {
   position: fixed; top: 16px; left: 16px; z-index: 10;
   padding: 8px 14px; font-size: 14px; color: #fff; text-decoration: none;
@@ -138,12 +171,13 @@ figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); text-alig
 }
 .back:hover, .back:focus-visible { background: rgb(255 255 255 / .3); }
 
+/* Each card shrinks to fit its own picture. */
 .gallery-prop { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; }
 .gallery-prop figure { width: fit-content; flex: none; }
 .gallery-prop figure img {
   display: block;
-  width: auto; height: auto;     
-  max-width: 320px;             
+  width: auto; height: auto;     /* the picture's own size */
+  max-width: 320px;              /* but no bigger than this */
   max-height: 320px;
   aspect-ratio: auto; object-fit: contain;
   padding: 12px;
