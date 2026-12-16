@@ -27,9 +27,11 @@
   #menu > section { display: flex; flex-direction: column; align-items: center; gap: 12px; box-sizing: border-box; max-height: 100vh; overflow-y: auto; padding: 16px; }
   #menu h1, #menu h2 { margin: 0 0 8px; font-weight: 600; }
   #menu p { margin: 0; max-width: 46ch; text-align: center; opacity: .85; }
-  #menu button { font: inherit; font-size: 16px; min-width: 240px; padding: 10px 18px; color: #fff; cursor: pointer;
-    border: 1px solid rgb(255 255 255 / .35); border-radius: 8px; background: rgb(255 255 255 / .12); }
-  #menu button:hover, #menu button:focus-visible, #menu button[aria-pressed="true"] { background: rgb(255 255 255 / .3); }
+  #menu button, #menu a.button { font: inherit; font-size: 16px; min-width: 240px; padding: 10px 18px; color: #fff; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .35); border-radius: 8px; background: rgb(255 255 255 / .12); }
+#menu a.button { box-sizing: border-box; text-align: center; text-decoration: none; }
+#menu button:hover, #menu button:focus-visible, #menu button[aria-pressed="true"],
+#menu a.button:hover, #menu a.button:focus-visible { background: rgb(255 255 255 / .3); }
   #menu td { padding: 3px 10px; }
   #menu td button { min-width: 150px; padding: 6px 10px; font-size: 14px; }
   #menu input[type=text], #menu input[type=number], #menu select { font: inherit; padding: 9px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .3); color: #fff; }
@@ -143,7 +145,7 @@
     <input id="map-file" type="file" accept=".ply,.spz,.splat,.ksplat" hidden>
     <div id="map-status" role="status"></div>
     <p>Want to make your own custom map?</p>
-    <a class="button" href="https://colab.research.google.com/drive/11J3WFZVZndSwdrXdiW4YKAMgUb2dD3tA">Use our Colab Notebook!</a>
+    <a class="button" target="_blank" rel="noopener" href="https://colab.research.google.com/drive/11J3WFZVZndSwdrXdiW4YKAMgUb2dD3tA">Use our Colab Notebook!</a>
     <button data-go="main">Back</button>
   </section>
   <section id="props">
@@ -160,7 +162,7 @@
     <input id="prop-file" type="file" accept=".ply,.spz,.splat,.ksplat,.glb" hidden>
     <div id="prop-status" role="status"></div>
     <p>Want to make your own custom prop?</p>
-    <a class="button" href="https://colab.research.google.com/drive/1gxAjk00wo0hPXl-ySwfF2kgtt_9yV3Ex">Use our Colab Notebook!</a>
+    <a class="button" target="_blank" rel="noopener" href="https://colab.research.google.com/drive/1gxAjk00wo0hPXl-ySwfF2kgtt_9yV3Ex">Use our Colab Notebook!</a>
     <button data-go="back">Back</button>
   </section>
 </div>
