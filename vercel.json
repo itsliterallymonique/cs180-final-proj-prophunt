@@ -2,7 +2,7 @@
   "regions": ["iad1"],
   "rewrites": [
     { "source": "/", "destination": "/avatar/viewer.html" },
-    { "source": "/:path((?!api/|map/|avatar/).*)", "destination": "/avatar/:path" }
     { "source": "/blog", "destination": "/avatar/blog.html" },
+    { "source": "/:path((?!api/|map/|avatar/).*)", "destination": "/avatar/:path" }
   ]
 }
