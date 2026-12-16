@@ -25,3 +25,5 @@
 !/map/exports/dummy
 !/map/exports/splats
 /map/exports/splats/**/*.ply
+!/avatar/blog.html
+!/avatar/media

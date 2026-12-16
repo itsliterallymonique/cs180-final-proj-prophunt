@@ -668,7 +668,7 @@ const onMap = name => name === MAP_NAME || !MAP_NAMES.test(name) || (params.set(
 // The maps to pick from (server.py's maps.json), and the Maps screen: this map's size, and importing one. A .ply is
 // made an .spz first, about a twelfth the size (as lighten_splat.mjs does), so it loads quickly for everyone.
 // ponytail: that reads the whole file into the tab's memory; a scan of several GB wants lighten_splat.mjs instead.
-const SIZES = { 6: 'Small (6 test rooms)', 9: 'Medium (9 test rooms)', 12: 'Large (12 test rooms)' };
+const SIZES = { 6: 'Small', 9: 'Medium', 12: 'Large' };
 const mapSize = document.getElementById('map-size'), mapSizeNow = document.getElementById('map-size-now');
 for (const select of [mapSize, mapSizeNow]) select.append(...Object.entries(SIZES).map(([n, label]) => new Option(label, n)));
 mapSize.value = 9;
